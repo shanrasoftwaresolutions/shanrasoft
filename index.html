@@ -784,6 +784,9 @@ header .logo .logo-full{height:54px!important}
 .hero-in{gap:36px}
 .hero-in>:first-child{min-height:calc(100svh - 72px - 44px);display:flex;flex-direction:column;justify-content:center;padding-bottom:12vh}
 }
+.hero-tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:7px 16px 7px 12px;border-radius:999px;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.35);color:var(--gold-d)!important;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:0;animation:fade .8s .2s forwards}
+.hero-tag span{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18);flex:none}
+@media (max-width:600px){.hero-tag{font-size:.64rem;letter-spacing:.08em;padding:6px 12px 6px 10px;margin-bottom:16px;align-self:flex-start}}
 </style>
 </head>
 <body>
@@ -810,6 +813,7 @@ header .logo .logo-full{height:54px!important}
 <section class="hero" id="home">
   <div class="wrap hero-in">
     <div>
+      <p class="hero-tag"><span></span>Process is more important than the result</p>
       <h1><span class="ln"><span>Your Idea.</span></span><span class="ln"><span>Our Craft.</span></span><span class="ln"><span>Built to Evolve.</span></span></h1>
       <p class="lead"><strong>We Build Digital Solutions That Perform. Designed to Scale. Secured to Grow.</strong>Fast, reliable software built to perform from day one, designed to scale as your business grows, and secured to protect your data at every step.</p>
       <div class="ctas">
