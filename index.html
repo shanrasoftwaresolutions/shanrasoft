@@ -191,7 +191,7 @@ section.block{padding:120px 0}
 @keyframes shine{0%{left:10%;opacity:0}10%{opacity:.9}90%{opacity:.9}100%{left:calc(90% - 60px);opacity:0}}
 .step:hover .n{transform:translateY(-6px) scale(1.08);background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:var(--navy);box-shadow:0 14px 28px -10px rgba(201,162,39,.7);transition-delay:0s!important}
 .step h3{transition:color .3s}.step:hover h3{color:var(--gold-d)}
-#process{position:relative;overflow:hidden;background:radial-gradient(900px 400px at 50% 40%,#0b2a66,#030a1c 75%)}#procNet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#process .wrap{position:relative}#process h2,#process .step h3{color:#fff}#process .step p{color:#b9c8e4}#process .steps::before{background:rgba(120,170,255,.25)}#process .step .n{background:#0a1d45;border-color:rgba(120,170,255,.4);color:#fff}.step.act .n{transform:scale(1.15)!important;box-shadow:0 0 0 6px rgba(240,201,90,.18),0 0 34px rgba(240,201,90,.75);background:linear-gradient(135deg,var(--gold-l),var(--gold))!important;color:var(--navy)!important}.step.act h3{color:var(--gold-l)!important}#process .step>div:last-child{transition:transform .5s}.step.act>div:last-child{transform:translateY(-4px)!important}
+#process{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 50% 40%,#0d2450,#06101f 78%)}#procNet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#process .wrap{position:relative}#process h2,#process .step h3{color:#fff}#process .step p{color:#b9c8e4}#process .steps::before{background:rgba(120,170,255,.25)}#process .step .n{background:#0a1d45;border-color:rgba(120,170,255,.4);color:#fff}.step.act .n{transform:scale(1.15)!important;box-shadow:0 0 0 5px rgba(240,201,90,.12),0 0 22px rgba(240,201,90,.4);background:linear-gradient(135deg,var(--gold-l),var(--gold))!important;color:var(--navy)!important}.step.act h3{color:var(--gold-l)!important}#process .step>div:last-child{transition:transform .5s}.step.act>div:last-child{transform:translateY(-4px)!important}
 @media (max-width:980px){.steps::after,.steps .prog::after{display:none}}
 @media (prefers-reduced-motion:reduce){.step .n,.step>div:last-child{opacity:1;transform:none;transition:none}.steps.on .step .n::after,.steps.on::after{animation:none}}
 
@@ -1171,34 +1171,33 @@ if(matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:
 // Process section: neural network + AI automation animation + step highlight
 (()=>{
   const c=document.getElementById("procNet");if(!c)return;const x=c.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  let w,h,L=[],sig=[],gears=[],t=0,vis=false;
+  let w,h,N=[],P=[],gears=[],t=0,vis=false;
   const size=()=>{const r=Math.min(devicePixelRatio||1,2);w=c.offsetWidth;h=c.offsetHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
-    const cols=[5,8,10,8,10,8,5],n=cols.length;
-    L=cols.map((k,i)=>Array.from({length:k},(_,j)=>({x:w*(.06+.88*i/(n-1)),y:h*(.12+.76*(j+.5)/k),a:0})));
-    sig=[];
-    gears=[{x:w*.04,y:h*.85,r:34,z:12,s:.012},{x:w*.04+52,y:h*.85-30,r:22,z:8,s:-.019},{x:w*.96,y:h*.15,r:30,z:10,s:-.014},{x:w*.96-46,y:h*.15+26,r:20,z:8,s:.021}]};
-  const gear=g=>{x.save();x.translate(g.x,g.y);x.rotate(t*g.s);x.strokeStyle="rgba(240,201,90,.35)";x.lineWidth=2;x.beginPath();
+    const cnt=Math.round(Math.min(70,w*h/16000));
+    N=Array.from({length:cnt},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,ph:Math.random()*6.28,a:0}));
+    P=[];
+    gears=[{x:w*.04,y:h*.85,r:34,z:12,s:.006},{x:w*.04+52,y:h*.85-30,r:22,z:8,s:-.009},{x:w*.96,y:h*.15,r:30,z:10,s:-.007},{x:w*.96-46,y:h*.15+26,r:20,z:8,s:.01}]};
+  const gear=g=>{x.save();x.translate(g.x,g.y);x.rotate(t*g.s);x.strokeStyle="rgba(220,190,110,.18)";x.lineWidth=1.5;x.beginPath();
     for(let i=0;i<g.z*2;i++){const a=i*Math.PI/g.z,rr=i%2?g.r:g.r*.78;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);x.lineTo(Math.cos(a+Math.PI/g.z*.6)*rr,Math.sin(a+Math.PI/g.z*.6)*rr)}
     x.closePath();x.stroke();x.beginPath();x.arc(0,0,g.r*.3,0,7);x.stroke();x.restore()};
+  const D=150;
   const draw=()=>{x.clearRect(0,0,w,h);
-    // connections
+    // drift nodes
+    N.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>w)n.vx*=-1;if(n.y<0||n.y>h)n.vy*=-1;n.a*=.96});
+    // links between nearby nodes
     x.lineWidth=.6;
-    for(let i=0;i<L.length-1;i++)L[i].forEach(a=>L[i+1].forEach(b=>{x.strokeStyle="rgba(80,160,255,.07)";x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}));
-    // fire signals forward through layers
-    if(t%14===0){const a=L[0][Math.random()*L[0].length|0];a.a=1;const b=L[1][Math.random()*L[1].length|0];sig.push({a,b,l:0,k:0})}
-    sig=sig.filter(s=>{s.k+=.025;const px=s.a.x+(s.b.x-s.a.x)*s.k,py=s.a.y+(s.b.y-s.a.y)*s.k;
-      const g=x.createLinearGradient(s.a.x,s.a.y,px,py);g.addColorStop(0,"rgba(80,170,255,0)");g.addColorStop(1,"rgba(120,200,255,.7)");
-      x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(s.a.x,s.a.y);x.lineTo(px,py);x.stroke();
-      x.fillStyle="#f5cd5f";x.shadowColor="#f5cd5f";x.shadowBlur=10;x.beginPath();x.arc(px,py,2.4,0,7);x.fill();x.shadowBlur=0;
-      if(s.k>=1){s.b.a=1;const nl=s.l+1;if(nl<L.length-1){const fan=1+(Math.random()<.5);for(let f=0;f<fan;f++)sig.push({a:s.b,b:L[nl+1][Math.random()*L[nl+1].length|0],l:nl,k:0})}return false}return true});
-    if(sig.length>70)sig.splice(0,sig.length-70);
-    // neurons
-    L.forEach(l=>l.forEach(n=>{n.a*=.95;x.fillStyle=`rgba(10,30,70,.9)`;x.strokeStyle=`rgba(${120+135*n.a|0},${180+21*n.a|0},${255-160*n.a|0},${.45+.55*n.a})`;x.lineWidth=1.5;
-      if(n.a>.05){x.shadowColor="#f0c95a";x.shadowBlur=18*n.a}x.beginPath();x.arc(n.x,n.y,4+3*n.a,0,7);x.fill();x.stroke();x.shadowBlur=0}));
-    // automation gears
-    gears.forEach(gear);
-    // scanning line
-    const sx=(t*2)%(w+200)-100,sg=x.createLinearGradient(sx-60,0,sx,0);sg.addColorStop(0,"rgba(240,201,90,0)");sg.addColorStop(1,"rgba(240,201,90,.08)");x.fillStyle=sg;x.fillRect(sx-60,0,60,h)};
+    for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<D){x.strokeStyle=`rgba(110,150,210,${.12*(1-d/D)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+    // soft pulses hopping node to node
+    if(t%40===0&&N.length){P.push({a:N[Math.random()*N.length|0],b:null,k:1,hops:0})}
+    P=P.filter(p=>{if(p.k>=1){p.a.a=1;if(p.hops++>5)return false;const nb=N.filter(n=>n!==p.a&&Math.hypot(n.x-p.a.x,n.y-p.a.y)<D);if(!nb.length)return false;p.b=nb[Math.random()*nb.length|0];p.k=0}
+      p.k+=.018;const px=p.a.x+(p.b.x-p.a.x)*p.k,py=p.a.y+(p.b.y-p.a.y)*p.k;
+      x.strokeStyle="rgba(200,180,120,.25)";x.lineWidth=1;x.beginPath();x.moveTo(p.a.x,p.a.y);x.lineTo(px,py);x.stroke();
+      x.fillStyle="rgba(230,200,120,.8)";x.beginPath();x.arc(px,py,1.8,0,7);x.fill();return true});
+    // nodes with gentle breathing
+    N.forEach(n=>{const br=.5+.5*Math.sin(t*.02+n.ph);x.fillStyle=`rgba(${140+80*n.a|0},${170+20*n.a|0},${220-100*n.a|0},${.25+.15*br+.45*n.a})`;
+      x.beginPath();x.arc(n.x,n.y,1.6+.8*br+2*n.a,0,7);x.fill()});
+    gears.forEach(gear)};
   const loop=()=>{if(vis&&!document.hidden){t++;draw()}requestAnimationFrame(loop)};
   size();addEventListener("resize",size);
   const st=[...document.querySelectorAll("#steps .step")];let ai=0;
