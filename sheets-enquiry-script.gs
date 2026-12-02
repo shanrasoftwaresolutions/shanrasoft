@@ -1,6 +1,6 @@
 // SHANRA enquiry form -> Google Sheet + email notification
 // Setup: Google Sheet > Extensions > Apps Script > paste this > Deploy > New deployment
-// > Web app, Execute as: Me, Who has access: Anyone > copy the URL into SHEET_URL in shanra-website.html
+// > Web app, Execute as: Me, Who has access: Anyone > copy the URL into SHEET_URL in index.html
 
 const NOTIFY_EMAIL = "shanrasoftwaresolutions@gmail.com";
 const SHEET_ID = "1dUmudRTqhG_jkueMfI71GOT2l_nVFkLFf-bN8rbiOqM";
